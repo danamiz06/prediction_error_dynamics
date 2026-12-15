@@ -8,7 +8,7 @@ import os
 import cv2
 import numpy as np
 import re
-import gzip 
+import gzip
 import pickle
 from utils import Position
 
@@ -63,7 +63,7 @@ class Cam_sim():
 		half_mult = multiple/2.
 		result = np.floor( (number + half_mult) / multiple  ) * multiple
 		return result.astype(np.int)
-	
+
 	def get_trajectory(self,start,end):
 		trajectory =  np.array(self.get_line(start, end))
 		return trajectory
@@ -158,8 +158,8 @@ def extract_images(file_name):
 
 if __name__ == '__main__':
 
-	path="./romi_data"
-	channels =1
+	path = "./romi_data"
+	channels = 1
 	compressed_dataset = path+'/compressed_dataset.pkl'
 	if os.path.isfile(compressed_dataset):
 		print ('compressed dataset already exists')
@@ -194,4 +194,3 @@ if __name__ == '__main__':
 			pickle.dump(samples, file, protocol=2)
 		print ('saved')
 		sys.exit(1)
-

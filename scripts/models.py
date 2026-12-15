@@ -2,9 +2,13 @@ import numpy as np
 import datetime
 import os
 import utils
-#from tensorflow.python.keras.layers import Dense, Input, Flatten
-from tensorflow.python.keras.models import Model, Sequential, load_model, Input
-from tensorflow.python.keras.layers import Input, Dense, Dropout, Reshape, Flatten, Conv2D, Conv2DTranspose, MaxPooling2D, UpSampling2D, Activation, BatchNormalization
+
+from tensorflow.keras.models import Model, Sequential, load_model
+from tensorflow.keras.layers import (
+    Input, Dense, Dropout, Reshape, Flatten,
+    Conv2D, Conv2DTranspose, MaxPooling2D, UpSampling2D,
+    Activation, BatchNormalization
+)
 #from tensorflow.keras import optimizers
 
 #import tensorflow as tf

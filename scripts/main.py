@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-from __future__ import print_function  
+from __future__ import print_function
 
 #from minisom import MiniSom
 
@@ -112,7 +112,7 @@ class GoalBabbling():
 		self.pos = []
 		self.cmd = []
 		self.img = []
-		
+
 		self.goal_code = []
 
 		self.current_goal_x = -1
@@ -120,7 +120,7 @@ class GoalBabbling():
 		self.current_goal_idx = -1
 		self.prev_goal_idx = -1
 
-		self.goal_image = np.zeros((1, param.get('image_size'), param.get('image_size'), param.get('image_channels')), np.float32)	
+		self.goal_image = np.zeros((1, param.get('image_size'), param.get('image_size'), param.get('image_channels')), np.float32)
 
 
 		np.random.seed() # change the seed
@@ -175,7 +175,7 @@ class GoalBabbling():
 		return cmd_x, cmd_y, cmd_x_wo_noise, cmd_y_wo_noise
 
 	def run_babbling(self):
-			
+
 		for _ in range(self.parameters.get('single_run_duration')):
 			print ('DOE_id: ', self.parameters.get('doe_experiment_id'), '/', (self.doe_num_of_experiments -1), '. Run:' , self.parameters.get('run_id'), ', iter.', self.iteration, '/', self.parameters.get('single_run_duration'))
 			# log current mean squared error for FWD and INV models
@@ -224,7 +224,7 @@ class GoalBabbling():
 				#self.intrinsic_motivation.update_error_dynamics(self.current_goal_x, self.current_goal_y, prediction_error, _append=(self.current_goal_idx == self.prev_goal_idx))
 				self.intrinsic_motivation.update_error_dynamics(self.current_goal_x, self.current_goal_y, prediction_error)
 
-			# fit models	
+			# fit models
 			if len(self.img) > self.parameters.get('batch_size'):# and (len(self.img) == len(self.pos)):
 				# get image codes and position readings from the generated sensorimotor data
 				observed_codes_batch = self.models.encoder.predict(np.asarray(self.img[-(self.parameters.get('batch_size')):]).reshape(self.parameters.get('batch_size'), self.parameters.get('image_size'), self.parameters.get('image_size'), self.parameters.get('image_channels'))  )
@@ -296,7 +296,7 @@ class GoalBabbling():
 			self.img.append(cv2_img)
 			'''
 
-			# update memory 
+			# update memory
 			# first update the memory, then update the models
 			observed_pos = self.pos[-1]
 			#observed_img = cv2_img
@@ -337,7 +337,7 @@ class GoalBabbling():
 		self.intrinsic_motivation.plot_correlations()
 		#self.lock.release()
 		print ('Models saved')
-		
+
 	def clear_session(self):
 		# reset
 		print('Clearing TF session')
@@ -442,9 +442,9 @@ class RomiDataLoader:
 
 if __name__ == '__main__':
 
-	do_experiments = False
+	do_experiments = True ## *>*
 	do_plots = True
-	number_of_runs = 5
+	number_of_runs = 1 ##Change back to 5 later *<*
 	multiple_experiments_folder = 'experiments_paper'
 	if not os.path.exists(multiple_experiments_folder):
 		os.makedirs(multiple_experiments_folder)
@@ -544,4 +544,3 @@ if __name__ == '__main__':
 
 		plots.plot_multiple_runs(main_path=main_path, multiple_experiments_folder= multiple_experiments_folder, num_experiments=(doe.shape[0]),  num_runs=number_of_runs)
 		print ('plots done!')
-

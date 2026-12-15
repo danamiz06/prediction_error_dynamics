@@ -27,7 +27,7 @@ class Parameters:
             'fixed_goal_som': True,
             'fixed_expl_noise': True,
             'random_cmd_rate': 0.01,
-            'single_run_duration': 5000,
+            'single_run_duration': 10, ## *>* Original was 5000
             'doe_experiment_id': 0, # in case of multiple experiments with different configuration
             'run_id': 0, # in case of multiple runs of the same experiemtn, this identifies the current iteration
             'use_pretrained_cae': True,
@@ -64,14 +64,14 @@ class Parameters:
             'encoder_filename': 'encoder.h5',
             'decoder_filename':'decoder.h5',
             'cae_batch_size':32,
-            'cae_epochs':40,
-            'cae_max_pool_size': 2,
+            'cae_epochs':2, ##Change back to 40 later *>*
+            'cae_max_pool_si ze': 2,
             'cae_conv_size': 3,
 
             'romi_input_dim': 2, # xy motors
             'romi_dataset_pkl': 'compressed_dataset.pkl',
             #'romi_test_data_step': 500,
-            'romi_test_size': 200,
+            'romi_test_size': 32, ## *>* 200
             'romi_seed_test_data': 10, # seed for the random number generator for picking up test data from training dataset
 
             'fwd_filename': 'forward_code_model.h5',
